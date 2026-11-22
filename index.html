@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="张昊宇 · 个人简历 · 工业设计 · AI 辅助设计与智能产品方向">
+<title>张昊宇 · 个人简历</title>
+<!-- 优化 1：DNS 预解析与 TCP/TLS 预连接，大幅缩短图床首次请求耗时 -->
+<link rel="dns-prefetch" href="//testingcf.jsdelivr.net">
+<link rel="preconnect" href="https://testingcf.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="//gcore.jsdelivr.net">
+<link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="//fastly.jsdelivr.net">
+<link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="cover-locked">
+
+<!-- 未来科技感粒子网络画布 -->
+<canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+
+<!-- ============ 1. 独立全屏封面页 ============ -->
+<section class="cover-screen" id="coverScreen" aria-label="个人简历封面">
+  <div class="cover-content">
+    <div class="cover-avatar" aria-hidden="true">张</div>
+    <h1 class="cover-name pink-blue-gradient">张昊宇</h1>
+    <p class="cover-subtitle pink-blue-gradient">Pull Up Socks</p>
+
+    <div class="cover-pills">
+      <button class="cover-pill" type="button" data-copy="18327094020" title="点击复制手机号">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+        <span>18327094020</span>
+      </button>
+      <button class="cover-pill" type="button" data-copy="pullupsocks" title="点击复制微信号">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>pullupsocks</span>
+      </button>
+      <button class="cover-pill" type="button" data-copy="2515709044@qq.com" title="点击复制邮箱">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg>
+        <span>2515709044@qq.com</span>
+      </button>
+    </div>
+
+    <p class="cover-bio">
+      武汉理工大学大一新生，是一个对<span class="pink-blue-gradient">AI应用</span>的狂热者，视觉艺术的追求者。正<br>在探索AI与代码对视觉艺术的<span class="pink-blue-gradient">协作极限</span>。
+    </p>
+  </div>
+
+  <button class="cover-enter-btn" id="enterMainBtn" type="button">
+    <span>由此进入</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </button>
+</section>
+
+<!-- ============ 2. 主题内容 ============ -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<button class="floating-back-cover" id="backCoverBtn" type="button" title="返回独立粒子封面">
+  <span>← 返回封面</span>
+</button>
+
+<main>
+  <!-- 3D 弧形曲面相册画廊 -->
+  <section id="gallery" class="curved-gallery-section" aria-label="3D 曲面相册画廊">
+    <header class="gallery-header">
+      <h1 class="gallery-title">Hello! 👋 Can I have a triple connection?</h1>
+      <p class="gallery-hint">按住鼠标或手指左右拖拽滑动相册 · 点击正中心卡片进入细分内容</p>
+    </header>
+    <div class="gallery-viewport" id="galleryViewport">
+      <div class="carousel-track" id="carouselTrack" role="region" aria-label="3D 曲面卡片列表"></div>
+    </div>
+    <div class="carousel-pagination" id="carouselPagination"></div>
+  </section>
+
+  <!-- 细分内容区 -->
+  <section id="highlights" class="section">
+    <div class="container">
+      <div class="section-head reveal" id="headHighlights"></div>
+      <div class="highlight-grid" id="highlightGrid"></div>
+    </div>
+  </section>
+
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="section-head reveal" id="headExperience"></div>
+      <div id="experienceTabs"></div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-head reveal" id="headProjects"></div>
+      <div class="project-grid" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <!-- 新增：科技视野（位于“项目”与“技能矩阵”之间） -->
+  <section id="horizons" class="section">
+    <div class="container">
+      <div class="section-head reveal" id="headHorizons"></div>
+      <div class="horizons-grid" id="horizonsGrid"></div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-head reveal" id="headSkills"></div>
+      <div class="skill-grid" id="skillGrid"></div>
+    </div>
+  </section>
+
+  <section id="education" class="section">
+    <div class="container">
+      <div class="section-head reveal" id="headEducation"></div>
+      <div class="edu-grid" id="eduGrid"></div>
+      <h3 class="section-sub-head reveal">AI 能力认证 · 画廊</h3>
+      <p class="section-sub-note reveal">点击任意证书卡片可放大查看原图。若当前网络环境拦截直链，可点击下方按钮一键切换加速源。</p>
+      
+      <!-- 保持与 CDN_HOST 一致的节点选项 -->
+      <div class="cert-source-bar reveal" id="certSourceBar">
+        <span>🌐 资源加载线路：</span>
+        <button type="button" class="cert-source-btn active" data-mode="fastly">jsDelivr 高速节点 (当前最优)</button>
+        <button type="button" class="cert-source-btn" data-mode="raw">GitHub Raw 原生直链</button>
+      </div>
+      
+      <div class="cert-gallery" id="certGallery"></div>
+      <h3 class="section-sub-head reveal" style="margin-top:34px;">其他荣誉与里程碑</h3>
+      <div class="cert-list" id="certList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>© <span id="year"></span> <strong>张昊宇</strong> · 个人简历 · 保留所有权利</div>
+    <div class="footer-links">
+      <span>最近更新：<span id="updated"></span></span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="返回顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
+
+<!-- ============ 证书与图片灯箱 ============ -->
+<div class="cert-lightbox" id="certLightbox" role="dialog" aria-modal="true" aria-label="大图预览" tabindex="-1">
+  <button class="cert-lb-close" id="certLbClose" aria-label="关闭">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+  </button>
+  <button class="cert-lb-prev" id="certLbPrev" aria-label="上一张">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+  </button>
+  <button class="cert-lb-next" id="certLbNext" aria-label="下一张">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+  <div class="cert-lb-counter" id="certLbCounter">1 / 1</div>
+  <div class="cert-lb-stage">
+    <div class="cert-lb-frame">
+      <img id="certLbImg" referrerpolicy="no-referrer" alt="">
+    </div>
+    <div class="cert-lb-caption">
+      <div class="cert-lb-caption-title" id="certLbTitle"></div>
+      <div class="cert-lb-caption-org" id="certLbOrg"></div>
+      <div class="cert-lb-caption-note" id="certLbNote"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
