@@ -1092,3 +1092,5 @@ body.cover-locked .floating-b64-btn {
   .floating-b64-btn{top:64px;right:auto;left:24px;}
   .horizons-grid{grid-template-columns:1fr;}
 }
+.card-main-title { display: none; }
+.card-surface::after { background: linear-gradient(180deg, transparent 70%, rgba(5,5,16,0.45) 100%); }
