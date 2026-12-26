@@ -5,54 +5,53 @@ const resumeContent = (() => {
   const CDN_HOST = 'https://testingcf.jsdelivr.net';
   const GITHUB_COVER_BASE = CDN_HOST + '/gh/pull-upsocks/my-photo-resume-@main/网站封面/';
   const GITHUB_HORIZONS_BASE = CDN_HOST + '/gh/pull-upsocks/my-photo-resume-@main/Tech & Horizons/';
-  
   const galleryCardsData = [
     {
       id: 1,
       title: "Highlights & Awards",
-      coverImage: GITHUB_COVER_BASE + "cover1.jpg",
+      coverImage: GITHUB_COVER_BASE + "cover_01.jpg",
       link: "#highlights"
     },
     {
       id: 2,
       title: "Aircraft Fight AI",
-      coverImage: GITHUB_COVER_BASE + "cover2.jpg",
+      coverImage: GITHUB_COVER_BASE + "cover_02.jpg",
       link: "https://aircraftfight.netlify.app/"
     },
     {
       id: 3,
       title: "One click triple connection",
-      coverImage: GITHUB_COVER_BASE + "cover3.jpg",
+      coverImage: GITHUB_COVER_BASE + "cover_03.jpg",
       link: "#projects"
     },
     {
       id: 4,
       title: "Epic Tank Combat",
-      coverImage: GITHUB_COVER_BASE + "cover4.jpg",
+      coverImage: GITHUB_COVER_BASE + "cover_04.jpg",
       link: "https://epictankcombat.netlify.app/"
     },
     {
       id: 5,
       title: "Robotics & Simulation",
-      coverImage: GITHUB_COVER_BASE + "cover5.jpg",
+      coverImage: GITHUB_COVER_BASE + "cover_05.jpg",
       link: "#experience"
     },
     {
       id: 6,
       title: "Tech & Horizons",
-      coverImage: "", // 按要求留空，后续补充封面图只需填入 GITHUB_COVER_BASE + "xxx.jpg"
+      coverImage: GITHUB_COVER_BASE + "cover_06.jpg",
       link: "#horizons"
     },
     {
       id: 7,
       title: "Skill Matrix",
-      coverImage: GITHUB_COVER_BASE + "cover6.jpg",
+      coverImage: GITHUB_COVER_BASE + "cover_07.jpg",
       link: "#skills"
     },
     {
       id: 8,
       title: "AI Certifications",
-      coverImage: GITHUB_COVER_BASE + "cover7.jpg",
+      coverImage: GITHUB_COVER_BASE + "cover_08.jpg",
       link: "#education"
     }
   ];
